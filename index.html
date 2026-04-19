@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة القسط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="card form-card">
+      <div class="heading">
+        <p class="eyebrow">برنامج حساب القسط</p>
+        <h1>حاسبة تمويل السيارة</h1>
+        <p class="subtext">ادخل البيانات المطلوبة وسيتم حساب أصل التمويل، الفوائد، الرسوم، والقسط الشهري مع إمكانية حفظ النتيجة PDF.</p>
+      </div>
+
+      <form id="installmentForm" class="form-grid">
+        <label class="field">
+          <span>اسم العميل</span>
+          <input type="text" id="clientName" placeholder="اكتب اسم العميل" required>
+        </label>
+
+        <label class="field">
+          <span>رقم التليفون</span>
+          <input type="tel" id="clientPhone" placeholder="اكتب رقم التليفون" required>
+        </label>
+
+        <label class="field">
+          <span>سعر السيارة</span>
+          <input type="number" id="carPrice" min="0" step="0.01" placeholder="مثال: 1500000" required>
+        </label>
+
+        <label class="field">
+          <span>المقدم المدفوع</span>
+          <input type="number" id="downPayment" min="0" step="0.01" placeholder="مثال: 500000" required>
+        </label>
+
+        <label class="field">
+          <span>مدة التقسيط</span>
+          <select id="years" required>
+            <option value="">اختر عدد السنوات</option>
+            <option value="1">سنة</option>
+            <option value="2">سنتان</option>
+            <option value="3">3 سنوات</option>
+            <option value="4">4 سنوات</option>
+            <option value="5">5 سنوات</option>
+            <option value="6">6 سنوات</option>
+            <option value="7">7 سنوات</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>نوع السيارة</span>
+          <input type="text" id="carType" placeholder="اترك وصف النوع هنا">
+        </label>
+
+        <label class="field">
+          <span>ضريبة فرق الكاش من القسط</span>
+          <input type="number" id="cashDifferenceTax" min="0" step="0.01" placeholder="اكتب القيمة حسب نوع السيارة">
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">احسب القسط</button>
+          <button type="button" id="downloadPdf" class="btn secondary" disabled>حفظ PDF</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card result-card">
+      <div class="result-header">
+        <h2>نتيجة الحساب</h2>
+        <p>سيتم تحديث التفاصيل هنا بعد الضغط على "احسب القسط".</p>
+      </div>
+
+      <div id="result" class="result empty">
+        <p>لم يتم إجراء أي عملية حسابية بعد.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>تم التصميم والبرمجة ❤ بواسطة مهندس أبوبكر الغزاوى</p>
+    <a class="whatsapp-link" href="https://wa.me/201014642351" target="_blank" rel="noopener noreferrer" aria-label="التواصل عبر واتساب">
+      <span class="whatsapp-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img">
+          <path fill="currentColor" d="M19.05 4.94A9.77 9.77 0 0 0 12.09 2C6.65 2 2.22 6.42 2.22 11.86c0 1.74.46 3.44 1.33 4.94L2 22l5.35-1.5a9.88 9.88 0 0 0 4.73 1.2h.01c5.44 0 9.87-4.42 9.87-9.86a9.8 9.8 0 0 0-2.91-6.9ZM12.09 20.03h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.17.89.85-3.09-.2-.32a8.16 8.16 0 0 1-1.25-4.33c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.85 5.83 2.41a8.17 8.17 0 0 1 2.42 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.98-.14.17-.28.19-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.45-1.37-1.7-.14-.25-.02-.39.11-.51.12-.11.25-.28.37-.42.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.86-.2-.47-.4-.41-.56-.42h-.48c-.17 0-.43.06-.65.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.01 2.58.12.17 1.75 2.67 4.24 3.74.59.25 1.05.4 1.41.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/>
+        </svg>
+      </span>
+      <span>واتساب 01014642351</span>
+    </a>
+  </footer>
+
+  <section id="pdfTemplate" class="pdf-sheet" aria-hidden="true"></section>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
